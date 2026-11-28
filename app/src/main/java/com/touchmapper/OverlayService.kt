@@ -160,6 +160,8 @@ class OverlayService : Service() {
             x.setOnClickListener { f() }
             row.addView(x)
         }
+                b("MAIN") { save(); editing = false; sel = null; row.post { rebuild() } }
+        b("Keluar") { save(); row.post { stopSelf() } }
         b("+BTN") { newEl(0) }
         b("+STICK") { newEl(1) }
         b("+LOOK") { newEl(2) }
@@ -168,8 +170,6 @@ class OverlayService : Service() {
         b("Ring+") { ring(15) }
         b("Ring-") { ring(-15) }
         b("Hapus") { sel?.let { els.remove(it); sel = null; rebuildViews() } }
-        b("MAIN") { save(); editing = false; sel = null; row.post { rebuild() } }
-        b("Keluar") { save(); row.post { stopSelf() } }
         val p = lp(WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT, 0, 0)
         p.gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
         try { wm.addView(row, p); panel = row } catch (e: Exception) { }
