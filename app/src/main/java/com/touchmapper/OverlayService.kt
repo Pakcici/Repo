@@ -82,16 +82,22 @@ class OverlayService : Service() {
     }
 
     // ---------- window ----------
-    private fun lp(w: Int, h: Int, x: Int, y: Int): WindowManager.LayoutParams {
-        val L = WindowManager.LayoutParams
+        private fun lp(w: Int, h: Int, x: Int, y: Int): WindowManager.LayoutParams {
         @Suppress("DEPRECATION")
-        val f = L.FLAG_NOT_FOCUSABLE or L.FLAG_LAYOUT_IN_SCREEN or L.FLAG_LAYOUT_NO_LIMITS or
-                L.FLAG_NOT_TOUCH_MODAL or L.FLAG_SPLIT_TOUCH
-        val p = L(w, h, L.TYPE_APPLICATION_OVERLAY, f, PixelFormat.TRANSLUCENT)
+        val f = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
+                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
+                WindowManager.LayoutParams.FLAG_SPLIT_TOUCH
+        val p = WindowManager.LayoutParams(w, h,
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, f, PixelFormat.TRANSLUCENT)
         p.gravity = Gravity.TOP or Gravity.START
         p.x = x
         p.y = y
-        if (Build.VERSION.SDK_INT >= 28) p.layoutInDisplayCutoutMode = L.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+        if (Build.VERSION.SDK_INT >= 28) {
+            p.layoutInDisplayCutoutMode =
+                WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+        }
         return p
     }
 
