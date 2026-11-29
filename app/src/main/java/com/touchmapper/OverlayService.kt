@@ -146,33 +146,40 @@ class OverlayService : Service() {
     private fun rebuildViews() { clearViews(); buildViews() }
 
     // ---------- panel edit ----------
-    private fun addPanel() {
-        val row = LinearLayout(this)
-        row.orientation = LinearLayout.HORIZONTAL
-        row.setBackgroundColor(Color.parseColor("#CC000000"))
-        fun b(t: String, f: () -> Unit) {
+        private fun addPanel() {
+        val box = LinearLayout(this)
+        box.orientation = LinearLayout.VERTICAL
+        box.setBackgroundColor(Color.parseColor("#CC000000"))
+        val r1 = LinearLayout(this)
+        r1.orientation = LinearLayout.HORIZONTAL
+        val r2 = LinearLayout(this)
+        r2.orientation = LinearLayout.HORIZONTAL
+        box.addView(r1)
+        box.addView(r2)
+        fun b(row: LinearLayout, t: String, f: () -> Unit) {
             val x = Button(this)
             x.text = t
-            x.textSize = 11f
+            x.textSize = 10f
+            x.isAllCaps = false
             x.minWidth = 0
             x.minimumWidth = 0
-            x.setPadding(14, 0, 14, 0)
+            x.setPadding(20, 0, 20, 0)
             x.setOnClickListener { f() }
             row.addView(x)
         }
-                b("MAIN") { save(); editing = false; sel = null; row.post { rebuild() } }
-        b("Keluar") { save(); row.post { stopSelf() } }
-        b("+BTN") { newEl(0) }
-        b("+STICK") { newEl(1) }
-        b("+LOOK") { newEl(2) }
-        b("Size+") { resize(1.15f) }
-        b("Size-") { resize(0.87f) }
-        b("Ring+") { ring(15) }
-        b("Ring-") { ring(-15) }
-        b("Hapus") { sel?.let { els.remove(it); sel = null; rebuildViews() } }
+        b(r1, "MAIN") { save(); editing = false; sel = null; box.post { rebuild() } }
+        b(r1, "Keluar") { save(); box.post { stopSelf() } }
+        b(r1, "+BTN") { newEl(0) }
+        b(r1, "+STICK") { newEl(1) }
+        b(r1, "+LOOK") { newEl(2) }
+        b(r2, "Size+") { resize(1.15f) }
+        b(r2, "Size-") { resize(0.87f) }
+        b(r2, "Ring+") { ring(15) }
+        b(r2, "Ring-") { ring(-15) }
+        b(r2, "Hapus") { sel?.let { els.remove(it); sel = null; rebuildViews() } }
         val p = lp(WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT, 0, 0)
         p.gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-        try { wm.addView(row, p); panel = row } catch (e: Exception) { }
+        try { wm.addView(box, p); panel = box } catch (e: Exception) { }
     }
 
     private fun newEl(t: Int) {
