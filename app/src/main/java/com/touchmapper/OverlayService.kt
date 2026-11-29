@@ -218,7 +218,17 @@ class OverlayService : Service() {
         var down = false
         var ox = 0f; var oy = 0f
         var cx = 0f; var cy = 0f; var lx = 0f; var ly = 0f
-
+        var tgx = 0f; var tgy = 0f; var curx = 0f; var cury = 0f
+        val loop = object : Runnable {
+            override fun run() {
+                if (!down) return
+                curx += (tgx - curx) * 0.5f
+                cury += (tgy - cury) * 0.5f
+                Injector.move(e.id, e.tx + curx, e.ty + cury)
+                postDelayed(this, 16)
+            }
+        }
+        
         override fun onDraw(c: Canvas) {
             val w = width.toFloat()
             val h = height.toFloat()
