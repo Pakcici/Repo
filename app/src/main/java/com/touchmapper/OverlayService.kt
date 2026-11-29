@@ -284,7 +284,12 @@ class OverlayService : Service() {
                     else if (end) { down = false; Injector.up(e.id) }
                 }
                 1 -> {
-                    if (dn) { down = true; Injector.down(e.id, ex, ey) }
+                    if (dn) {
+                        down = true
+                        curx = 0f; cury = 0f; tgx = 0f; tgy = 0f
+                        Injector.down(e.id, ex, ey)
+                        postDelayed(loop, 40)
+                    }
                     if (dn || mv) {
                         var dx = ev.rawX - e.x
                         var dy = ev.rawY - e.y
@@ -294,10 +299,16 @@ class OverlayService : Service() {
                         kx = dx
                         ky = dy
                         val s = e.tr / r
-                        Injector.move(e.id, ex + dx * s, ey + dy * s)
+                        tgx = dx * s
+                        tgy = dy * s
                         invalidate()
                     }
-                    if (end) { down = false; kx = 0f; ky = 0f; Injector.up(e.id) }
+                    if (end) {
+                        down = false
+                        kx = 0f; ky = 0f
+                        removeCallbacks(loop)
+                        Injector.up(e.id)
+                    }
                 }
                 else -> {
                     if (dn) {
